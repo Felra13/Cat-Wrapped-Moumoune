@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cat Wrapped 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--fg:#fff;--lime:#b6f26b;--pink:#ff6fb5;--violet:#9d8cff;--cyan:#8ff0ff;--coral:#ff7a66}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:var(--fg);font-family:Outfit,system-ui,sans-serif;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+#card{position:relative;width:min(100vw,calc(100dvh*.75));aspect-ratio:3/4;max-height:100dvh;background:var(--bg);overflow:hidden;border-radius:0}
+@media(min-width:700px){#card{border-radius:12px;height:min(92dvh,760px);width:auto}}
+@media(max-width:699px){#card{width:100vw;height:100dvh;aspect-ratio:auto}}
+.slide{position:absolute;inset:0;padding:11% 9%;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .45s}
+.slide.on{opacity:1;visibility:visible}
+.bg{position:absolute;inset:0;z-index:0}
+.slide>*:not(.bg){position:relative;z-index:2}
+h1,h2{font-family:Unbounded,Outfit,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;font-size:clamp(1.7rem,8.2cqw,3rem)}
+#card{container-type:size}
+h1,h2{font-size:clamp(1.6rem,9cqw,3.1rem)}
+p{font-size:clamp(1rem,4.6cqw,1.5rem);line-height:1.3;margin-top:1em}
+.small{font-size:clamp(.8rem,3.4cqw,1.05rem);opacity:.85}
+.pic{position:absolute;z-index:1;pointer-events:none}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tint{position:relative;width:100%;height:100%;background:var(--t,#555)}
+.tint img{filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity}
+.tint::after{content:"";position:absolute;inset:0;background:var(--t);mix-blend-mode:color}
+.ph{display:flex;align-items:center;justify-content:center;font-size:4rem;width:100%;height:100%;background:#2a2a2a}
+.lime{color:var(--lime)}.pink{color:var(--pink)}.violet{color:var(--violet)}.cyan{color:var(--cyan)}.coral{color:var(--coral)}
+/* slide-specific */
+#s0 .bg{background:radial-gradient(60% 18% at 50% 2%,var(--lime) 0,transparent 70%),radial-gradient(70% 30% at 50% 0,#5b3dff 0,transparent 75%),radial-gradient(70% 25% at 50% 100%,#5b3dff 0,transparent 75%),radial-gradient(50% 12% at 50% 97%,var(--lime),transparent 70%)}
+#s0 .pic{right:0;bottom:0;width:48%;height:50%;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+#s1 .bg{background:linear-gradient(160deg,#2d6bff 0,#32e5a1 8%,#121212 22%)}
+#s1 .pic{left:0;top:30%;width:42%;height:38%}
+#s1 .bot{position:absolute;left:9%;right:9%;bottom:10%;z-index:2}
+#s2 .bg{background:linear-gradient(180deg,#ff6a3d,#a35cff 8%,#121212 22%,#121212 80%,#7b3fe0 92%,#ff6a3d)}
+#s2 .pic{right:0;bottom:0;width:52%;height:48%}
+#s3{text-align:center;align-items:center;background:linear-gradient(#35266e,#121212 30%)}
+#s3 .pic{left:6%;right:6%;top:1%;height:44%}
+#s3 .bot{position:absolute;left:9%;right:9%;bottom:8%}
+#s4{text-align:center;align-items:center;background:radial-gradient(60% 50% at 50% 30%,#3b2a8c,#121212)}
+#s4 .frame{width:46%;aspect-ratio:1;box-shadow:0 0 40px #7b61ff;border:3px solid #7b61ff;margin:6% 0 4%;overflow:hidden}
+#s4 .frame img{width:100%;height:100%;object-fit:cover;display:block}
+.tabs{display:flex;gap:6px;margin-top:6%}
+#s4 .tabs{z-index:8}
+.tabs button{font:600 1rem Outfit;color:#fff;background:none;border:0;min-height :44px; min-width:56px;padding:.7em 1em;border-radius:99px;cursor:pointer}
+.tabs button.on{background:var(--violet);color:#1a1240}
+#s5{text-align:center;align-items:center;background:radial-gradient(70% 50% at 50% 30%,#1f3a1a,#121212)}
+#s5 .logo{width:22%;aspect-ratio:1;border-radius:50%;border:6px solid var(--violet);margin:0 auto 5%;display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:#222}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6% 4%;margin-top:6%;width:100%}
+.grid b{display:block;font-family:Unbounded;font-weight:800;color:var(--lime);font-size:clamp(1.1rem,6cqw,1.9rem);margin-top:.2em}
+#s5 .pic{left:10%;top:2%;width:32%;height:22%;border-radius:12px;overflow:hidden}
+#s6 .bg{background:linear-gradient(140deg,#2d6bff,#32e5a1 10%,transparent 30%),linear-gradient(320deg,#ff6a3d,#2d6bff 12%,transparent 32%)}
+#s6 .pic{right:0;top:0;width:45%;height:35%;opacity:.45}
+#s6 ol{list-style:none;margin-top:6%;font-family:Unbounded;font-weight:500;font-size:clamp(.95rem,4.8cqw,1.6rem);display:grid;gap:.9em;counter-reset:n}
+#s6 li{counter-increment:n;padding-left:1.8em;position:relative;line-height:1.2}
+#s6 li::before{content:counter(n) ".";position:absolute;left:0;opacity:.6}
+#s7{padding:0;justify-content:flex-end;background:#121212}
+#s7 .bg{background:conic-gradient(from 200deg at 30% 20%,#ff5c3d,#2fe08f,#2d6bff,#ff5c3d);filter:blur(28px) saturate(1.3);height:55%}
+#s7 .pic{left:12%;right:12%;top:6%;height:44%;box-shadow:0 12px 40px #0008}
+#s7 .lists{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:6% 9% 10%;color:var(--coral);background:#121212;position:relative;z-index:2}
+#s7 .lists .small{color:#ffffffaa;margin-bottom:.5em}
+#s7 .lists div div{font-family:Unbounded;font-weight:500;font-size:clamp(.9rem,4.4cqw,1.4rem);line-height:1.25;margin-bottom:.6em}
+.vdots{display:flex;flex-direction:column;gap:.35em;margin:-.1em 0 .8em .45em}.vdots i{width:.28em;height:.28em;border-radius:50%;background:currentColor;opacity:.7}
+/* nav */
+#dots{position:absolute;left:0;right:0;bottom:2.5%;display:flex;gap:7px;justify-content:center;z-index:10}
+#dots button{width:8px;height:8px;border-radius:50%;border:0;background:#ffffff55;padding:0;cursor:pointer}
+#dots button.on{background:#fff;transform:scale(1.25)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:34px;height:34px;border-radius:50%;border:0;background:#ffffff40;color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(6px)}
+#prev{left:10px}#next{right:10px}
+.tap{position:absolute;top:0;bottom:0;z-index:5}#tl{left:0;width:25%}#tr{right:0;width:25%}
+.slide.on h1,.slide.on h2,.slide.on p,.slide.on .grid,.slide.on ol{animation:up .7s both}
+.slide.on p{animation-delay:.2s}.slide.on .grid,.slide.on ol{animation-delay:.25s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<main id="card" aria-live="polite">
+  <div id="slides"></div>
+  <div class="tap" id="tl"></div><div class="tap" id="tr"></div>
+  <button class="arrow" id="prev" aria-label="Précédent">‹</button>
+  <button class="arrow" id="next" aria-label="Suivant">›</button>
+  <div id="dots"></div>
+</main>
+<script>
+/* =====================  À MODIFIER : TEXTES ET PHOTOS  =====================
+   Photos : déposez vos images dans le dossier /photos et changez les noms ici.
+   Si une photo est introuvable, un emoji patte s'affiche à la place. */
+const CAT = {
+  year: 2026,
+  photos: {
+    hero:  "photos/chat1.jpeg",   // slide 1 (idéal : chat assis, détouré ou fond sombre)
+    ignored:"photos/chat2.jpeg",  // slide 2 (chat de profil)
+    top:   "photos/chat3.jpeg",   // slide 3 (chat qui regarde l'objectif)
+    sleep: "photos/chat4.jpeg",   // slide 4 (chat endormi)
+    y2016: "photos/2016.jpeg",
+    y2022: "photos/2022.jpeg", // slide 5 : un chat par année
+    y2023: "photos/2023.jpeg",    
+    y2024: "photos/2024.jpeg",
+    y2025: "photos/2025.jpeg",
+    twin:  "photos/chat5.jpeg",   // slide 6 (petite photo)
+    genres:"photos/chat6.jpeg",   // slide 7 (fond)
+    final: "photos/chat7.jpeg"    // slide 8 (gros plan)
+  },
+  s1: { title:"Ton Cat<br>Wrapped <span class='lime'>2026</span>", text:"Voyons voir comment tu t'es occupée de Moumoune cette année." },
+  s2: { title:"Tu as passé<br>30 240 minutes<br><span class='cyan'>à être ignorée.</span>", text:"C'est 21 jours à appeler Moumoune sans qu'elle ne lache un regard." },
+  s3: { title:"Tu es dans le top 0.05%", text:"<span class='pink'>des mamans chat qui tiennent une conversation complète avec leur chat.</span>", end:"Tu perds les pédales." },
+  s4: { label:"Ton statut parental", title:"Amoureuse", text:"Tu as dis 578 fois que tu l'aimais, 896 fois qu'elle était la plus belle et pris 119 photos d'elle quand elle dormait. Amoureuse ET obsessionnelle." },
+  s5: { label:"Tes premières années avec Moumoune", years:{
+        2016:"Elle voit le jour et fais ses premiers pas dans le Cotentin.",
+        2022:"Elle pose ses pattes au zizimeuble. Le début d'une belle histoire pour cette coloc",
+        2023:"Elle s'épanouie au zizimeuble bien qu'elle ne sache pas viser la litière. Elle ne l'apprendra jamais.",
+        2024:"Malgré quelques mois sans sa maman en 2024, elle s'entend bien avec ses nouveaux colocs.",
+        2025:"Elle obtient un son et une vidéo à son effigie. Une vraie star." } },
+  s6: { title:"Ton sosie chat", stats:[["Il habite ici:","13e arrdt",true],["Age","1,5"],["Signe astrologique","Gâtée"],["Miaule souvent le plus à","7 heures du mat'"],["A rejoins sa maison","Juin 2025"]] },
+  s7: { title:"Le top 5<br>Genres de 2026", list:["Ronronnements","Miaulement bruyants sur une porte fermée le matin","Lacets contre parquets","Berceuses de Mamie Manone (Podcast #1)","Accélérations sur Mario Kart",] },
+  s8: { artists:["Sa Maman","Yvax","Raf"], last:["999", "Arthur à la guitare"], songs:["Ma Moumoune ! Mbrrrllbm","'Moumoune viens mon chat viens'","L'internationale"] }
+};
+/* ======================  FIN DE LA ZONE À MODIFIER  ====================== */
+
+const P=CAT.photos;
+const img=(src,alt="Photo du chat",tint)=>{
+  const inner=`<img src="${src}" alt="${alt}" onerror="this.parentNode.innerHTML='<div class=ph>🐾</div>'">`;
+  return tint?`<div class="tint" style="--t:${tint}">${inner}</div>`:inner;
+};
+const s=CAT;
+const slides=[
+`<section class="slide" id="s0"><div class="bg"></div><div class="pic">${img(P.hero,"",null)}</div><h1>${s.s1.title}</h1><p>${s.s1.text}</p></section>`,
+`<section class="slide" id="s1"><div class="bg"></div><div class="pic">${img(P.ignored,"","#e0704f")}</div><h2 style="margin-top:-30%">${s.s2.title}</h2><div class="bot"><p>${s.s2.text}</p></div></section>`,
+`<section class="slide" id="s2"><div class="bg"></div><div class="pic">${img(P.top,"","#a45bd6")}</div><h2>${s.s3.title}</h2><p style="font-family:Unbounded;font-weight:800">${s.s3.text}</p><p>${s.s3.end}</p></section>`,
+`<section class="slide" id="s3"><p class="small" style="font-family:Unbounded;font-size:clamp(1rem,5cqw,1.6rem);opacity:.9;margin:0 0 .4em">${s.s4.label}</p><h2 class="violet">${s.s4.title}</h2><div class="pic">${img(P.sleep,"","#5f84b5")}</div><div class="bot"><p style="color:#b9b0ff;font-weight:600">${s.s4.text}</p></div></section>`,
+`<section class="slide" id="s4"><p style="font-family:Unbounded;margin:0;color:#b9b0ff">${s.s5.label}</p><h2 id="yr" class="violet">2016</h2><div class="frame"><img id="yimg" src="${P.y2016}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'🐾'}))"></div><p class="small" id="ytxt" style="max-width:30em"></p><div class="tabs" role="tablist"></div></section>`,
+`<section class="slide" id="s5"><div class="logo">🐱</div><h2 class="lime" style="font-size:clamp(1.3rem,6cqw,2.2rem)">${s.s6.title}</h2><div class="grid">${s.s6.stats.map(([a,b,w])=>`<div ${w?'style="grid-column:1/3"':''}><span class="small">${a}</span><b>${b}</b></div>`).join("")}</div><div class="pic">${img(P.twin,"")}</div></section>`,
+`<section class="slide" id="s6"><div class="bg"></div><div class="pic">${img(P.genres,"","#6a4bbd")}</div><h2>${s.s7.title}</h2><ol>${s.s7.list.map(x=>`<li>${x}</li>`).join("")}</ol></section>`,
+`<section class="slide" id="s7"><div class="bg"></div><div class="pic">${img(P.final,"Photo finale")}</div><div class="lists"><div><p class="small">Top Artistes</p>${s.s8.artists.map((x,i)=>`<div>${i+1}&nbsp; ${x}</div>`).join("")}<div class="vdots" aria-hidden="true"><i></i><i></i><i></i></div><div>${s.s8.last[0]}&nbsp; ${s.s8.last[1]}</div></div><div><p class="small">Top Titres</p>${s.s8.songs.map((x,i)=>`<div>${i+1}&nbsp; ${x}</div>`).join("")}</div></div></section>`
+];
+document.getElementById("slides").innerHTML=slides.join("");
+const els=[...document.querySelectorAll(".slide")], dots=document.getElementById("dots");
+let cur=0;
+els.forEach((_,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Slide "+(i+1));b.onclick=()=>go(i);dots.appendChild(b)});
+function go(i){cur=Math.max(0,Math.min(els.length-1,i));
+  els.forEach((e,k)=>e.classList.toggle("on",k===cur));
+  [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===cur));
+  prev.style.visibility=cur?"visible":"hidden";next.style.visibility=cur<els.length-1?"visible":"hidden";
+  history.replaceState(null,"","#"+(cur+1));}
+const prev=document.getElementById("prev"),next=document.getElementById("next");
+prev.onclick=document.getElementById("tl").onclick=()=>go(cur-1);
+next.onclick=document.getElementById("tr").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" ")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+let x0=null;const card=document.getElementById("card");
+card.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+card.addEventListener("touchend",e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(cur+(d<0?1:-1));x0=null});
+// onglets années
+const tabs=document.querySelector(".tabs");
+Object.keys(s.s5.years).forEach(y=>{const b=document.createElement("button");b.textContent=y;b.onclick=()=>setYear(y);tabs.appendChild(b)});
+function setYear(y){document.getElementById("yr").textContent=y;
+  const im=document.getElementById("yimg");if(im)im.src=P["y"+y];
+  document.getElementById("ytxt").textContent=s.s5.years[y];
+  [...tabs.children].forEach(b=>b.classList.toggle("on",b.textContent===String(y)));}
+setYear(2016);
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
